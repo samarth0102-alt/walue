@@ -4,7 +4,7 @@ Walue is plain JavaScript with no build step. `index.html` loads the scripts in 
 
 ```
 errs.js  →  supabase-js (CDN)  →  art.js  sam.js  →  app.js  →  sync.js  starter.js  wm.js  ext.js  files.js
-bin.js  share.js  yt.js  pw.js  player.js  li.js  tabs.js  voice.js  lock.js  acct.js  emo.js  friends.js
+bin.js  share.js  yt.js  pw.js  player.js  li.js  tabs.js  voice.js  lock.js  acct.js  emo.js  friends.js  music.js  welcome.js
 ```
 
 ## The pattern: each feature wraps the one before it
@@ -20,12 +20,12 @@ Who wraps what (besides `app.js`, which defines them):
 | `load` | Fetch folders and pages | sync, files, lock, emo, friends |
 | `flush`, `queueSave` | Save edits | sync |
 | `run` | Start-up after sign-in | sync, ext |
-| `renderHome` | Draw the folder stack | share, player, lock, friends |
+| `renderHome` | Draw the folder stack | share, player, lock, friends, music |
 | `renderView` | Draw an open folder | wm, files, bin, tabs, lock, friends |
 | `openFolder` | Open a folder | ext, lock |
 | `editor` | Draw a page's editor | ext, files, yt, player, li, voice, lock, emo, friends |
 | `list` | Draw a list page | ext, files, bin, yt, player, li, tabs, lock, emo |
-| `renderAuth` | Sign-in screen | sync, wm, pw |
+| `renderAuth` | Sign-in screen | sync, wm, pw, welcome |
 
 ## Adding a feature
 
