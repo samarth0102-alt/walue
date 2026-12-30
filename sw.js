@@ -1,6 +1,6 @@
 // Walue offline helper: caches the app files so it opens without internet, and receives shared items.
-const C='walue-v26';
-const SHELL=['/','/walue.css','/art.js','/sam.js','/app.js','/wm.css','/wm.js','/ext.css','/ext.js','/files.css','/files.js','/bin.css','/bin.js','/share.js','/share.css','/yt.js','/pw.js','/starter.js','/player.js','/li.js','/tabs.js','/voice.js','/lock.js','/acct.js','/extra.css','/tex.css','/emo.css','/emo.js','/errs.js','/sync.js','/rel.css','/friends.js','/manifest.webmanifest','/x-192.png'];
+const C='walue-v27';
+const SHELL=['/','/walue.css','/art.js','/sam.js','/app.js','/wm.css','/wm.js','/ext.css','/ext.js','/files.css','/files.js','/bin.css','/bin.js','/share.js','/share.css','/yt.js','/pw.js','/starter.js','/player.js','/li.js','/tabs.js','/voice.js','/lock.js','/acct.js','/extra.css','/tex.css','/emo.css','/emo.js','/errs.js','/sync.js','/rel.css','/friends.js','/welcome.js','/manifest.webmanifest','/x-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* Share to Walue: the phone's share sheet POSTs here; stash it and open the app */
