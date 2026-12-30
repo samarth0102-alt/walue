@@ -46,7 +46,8 @@ function paint(){if(!box)return;const s=Q.list[Q.i]||{};const [t,a]=splitTitle(s
   box.querySelector('.mp-pt').textContent=t;box.querySelector('.mp-yt').href=`https://music.youtube.com/watch?v=${s.id}`;
   box.querySelector('[data-mp="shuf"]').classList.toggle('on',Q.shuffle);box.querySelector('.mp-play').textContent=state===1?'❚❚':'▶';
   box.classList.toggle('playing',state===1);
-  document.querySelectorAll('.ytp').forEach(b=>b.classList.toggle('on',Q.page===S.page&&+b.dataset.ytp===Q.i))}
+  document.querySelectorAll('.ytp').forEach(b=>b.classList.toggle('on',Q.page===S.page&&+b.dataset.ytp===Q.i));
+  try{window.walueMusic&&walueMusic.onChange&&walueMusic.onChange()}catch(e){}}
 function splitTitle(t){const m=t.match(/^(.*) by (.+)$/);return m?[m[1],m[2]]:[t,'']}
 async function play(i){Q.i=i;const s=Q.list[i];if(!s)return;ui();box.classList.add('show');box.classList.remove('min');document.body.classList.add('mp-open');paint();
   await loadApi();
@@ -71,4 +72,8 @@ window.addEventListener('click',e=>{const b=e.target.closest('[data-ytp],[data-y
   if(b.dataset.ytall!==undefined)return startFrom(p,0,b.dataset.ytall==='1');
   const i=+b.dataset.ytp;if(Q.page===p.id&&Q.i===i&&box&&!box.classList.contains('min')){toggle();return}startFrom(p,i,false)},true);
 window.walueCloseMusic=()=>{if(box)close()};
+/* for the home-screen music pop-up (music.js) */
+window.walueMusic={playPage(id,shuffle){const p=S.pages.find(x=>x.id===id);if(p&&songsOf(p).length)startFrom(p,0,!!shuffle)},
+  state:()=>{const s=Q.list[Q.i];const [t,a]=s?splitTitle(s.title||''):['',''];return {page:Q.page,id:s&&s.id,title:t,artist:a,playing:state===1,on:!!box}},
+  toggle:()=>toggle(),next:()=>step(1),prev:()=>step(-1),onChange:null};
 })();

@@ -54,6 +54,7 @@ async function refresh(){if(!S.user||!navigator.onLine)return;
     F.me=fl.me;F.profile=fl.profile||null;F.people=fl.people||[];F.groups=fl.groups||[];F.shared=sh||[];F.loaded=true;
     try{if(F.profile)localStorage.setItem(MK(),JSON.stringify(F.profile));else localStorage.removeItem(MK())}catch(e){}
     const signed=await sign([F.profile&&F.profile.avatar,...F.people.map(p=>p.avatar),...F.shared.map(s=>s.owner_avatar)]).catch(()=>false);
+    if(!F.me&&!$('#frname'))pickName(null,true);
     dots();if(before!==sig()||signed){if(!S.open&&!$('#shv')&&!$('.scrim'))renderHome();else homeLater=true}if($('#shv'))drawList();redrawOpen()}
   catch(e){report('friends',e)}}
 window.walueFriends={refresh,F};
@@ -160,8 +161,9 @@ function copySheet(){if(!cur)return;const p=cur.p;
       toast('Saved to '+(folder(row.folder_id)||{}).name)}catch(err){go.disabled=false;fail(err)}}}
 
 /* ---------- sheets ---------- */
-function sheet(id,html,label){document.querySelectorAll('#'+id).forEach(x=>x.remove());const d=document.createElement('div');d.className='scrim fr-scrim';d.id=id;
+function sheet(id,html,label,locked){document.querySelectorAll('#'+id).forEach(x=>x.remove());const d=document.createElement('div');d.className='scrim fr-scrim';d.id=id;
   d.innerHTML=`<div class="sheet" role="dialog"${label?` aria-label="${esc(label)}"`:''}>${html}</div>`;$('#app').appendChild(d);
+  if(locked)return d;
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});
   d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();d.remove()}});return d}
 const label=t=>`<p class="fr-lbl">${t}</p>`;
@@ -227,11 +229,13 @@ function meHead(){const s=document.querySelector('.sheet[aria-label="Me"]');if(!
 new MutationObserver(meHead).observe(document.documentElement,{childList:true,subtree:true});
 
 /* ---------- friends, in their groups ---------- */
-function pickName(then){
-  const d=sheet('frname',`<h2>Pick a username</h2><p class="cl-p">Friends add you with it.</p>
+/* must: a new account has no username yet. Everyone picks one before using Walue (it can't be closed, only signed out of) */
+function pickName(then,must){
+  const d=sheet('frname',`<h2>${must?'One last thing: pick a username':'Pick a username'}</h2><p class="cl-p">${must?'It\u2019s how friends find you and share pages with you. You can change it later.':'Friends add you with it.'}</p>
     <label for="unIn">Username</label><div class="fr-add"><span class="fr-at">@</span><input id="unIn" class="txt" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="yourname"><span class="un-ok" id="unOk" aria-live="polite"></span></div>
     <p class="cl-p un-hint">3 to 20 letters, numbers, dots or underscores.</p><p class="err" id="unErr" role="alert"></p>
-    <div class="acts"><button class="btn ghost" data-x>Cancel</button><button class="btn" id="unGo">Save username</button></div>`,'Pick a username');
+    <div class="acts">${must?'<button class="btn ghost" id="unOut">Sign out</button>':'<button class="btn ghost" data-x>Cancel</button>'}<button class="btn" id="unGo">Save username</button></div>`,'Pick a username',must);
+  if(must){const o=$('#unOut');if(o)o.onclick=async()=>{try{await sb.auth.signOut()}catch(e){}location.reload()}}
   const i=$('#unIn');setTimeout(()=>i.focus(),60);let t=0;
   i.addEventListener('input',()=>{const v=i.value.toLowerCase().replace(/[^a-z0-9._]/g,'');if(v!==i.value)i.value=v;const ok=$('#unOk');ok.textContent='';ok.className='un-ok';clearTimeout(t);
     if(v.length<3)return;t=setTimeout(async()=>{try{const free=await rpc('walue_username_free',{p_name:v});if(i.value!==v)return;ok.textContent=free?'\u2713 Free':'Taken';ok.className='un-ok '+(free?'yes':'no')}catch(e){}},350)});
@@ -239,6 +243,9 @@ function pickName(then){
     try{const r=await rpc('walue_set_username',{p_name:v});F.me=r.username;F.profile=Object.assign(F.profile||{},{username:r.username});d.remove();toast('You\u2019re @'+r.username);await refresh();if(then)then()}
     catch(err){E.textContent=walueIsNet(err)?OFF:(err.message||'Couldn\u2019t save it')}};
   $('#unGo').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  /* suggest one from their name or email, so most people just press Save */
+  if(must&&S.user){const md=S.user.user_metadata||{},base=String(md.full_name||md.name||(S.user.email||'').split('@')[0]).toLowerCase().replace(/\s+/g,'.').replace(/[^a-z0-9._]/g,'').replace(/^[._]+|[._]+$/g,'').slice(0,20);
+    if(base.length>=3){i.value=base;i.dispatchEvent(new Event('input'))}}
 }
 async function openFriends(then){
   if(!navigator.onLine){toast(OFF);return}
