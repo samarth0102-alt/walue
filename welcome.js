@@ -2,10 +2,11 @@
    and a stack of folders whose tabs say what Walue does. "Continue with Google" lives here and on the sign-in form. */
 (function(){
 /* flip to true once Google sign-in is switched on in Supabase (Auth → Providers → Google) */
-const GOOGLE=false;
+const GOOGLE=true;
 
 document.head.insertAdjacentHTML('beforeend',`<style>
 .wel{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(40px,8vh,72px) 20px 0;box-sizing:border-box}
+.wel>*{flex-shrink:0}
 .wel .big{font:400 clamp(64px,19vw,104px)/1.1 'Knewave',sans-serif;color:var(--wine);text-shadow:.045em .045em 0 var(--bg),.08em .08em 0 #E9899E;transform:rotate(-3deg)}
 .wel .tag{margin:12px 0 0;font-size:18px;color:var(--muted);text-align:center}
 .wel .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
