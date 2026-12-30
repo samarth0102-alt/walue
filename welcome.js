@@ -13,17 +13,25 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .wel .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px 'Figtree',sans-serif;cursor:pointer;margin-top:12px}
 .auth .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px 'Figtree',sans-serif;cursor:pointer}
 .auth .or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.auth .or:before,.auth .or:after{content:'';flex:1;height:1px;background:var(--line)}
-.wstk{--s:88px;position:relative;width:100%;max-width:560px;height:calc(var(--s)*3 + 136px);margin-top:clamp(44px,7vh,64px);perspective:1200px;flex:none}
-.wf{position:absolute;left:0;right:0;border-radius:8px 20px 0 0;transform:rotateX(18deg);transform-origin:bottom;box-shadow:0 -6px 18px rgba(60,30,20,.14);padding:22px 26px;box-sizing:border-box;animation:wrise .7s cubic-bezier(.2,.9,.25,1.1) both}
-.wf i{position:absolute;top:-30px;width:44%;max-width:180px;height:32px;border-radius:14px 14px 0 0;background:inherit;font:normal 800 14px/32px 'Figtree',sans-serif;color:var(--ink);padding:0 16px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wf p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.wstk{--s:112px;position:relative;width:100%;max-width:720px;height:calc(var(--s)*3 + 170px);margin-top:clamp(44px,7vh,64px);perspective:1200px;flex:none}
+.wf{position:absolute;left:0;right:0;border-radius:8px 20px 0 0;transform:rotateX(18deg);transform-origin:bottom;box-shadow:0 -6px 18px rgba(60,30,20,.14);padding:26px 32px;box-sizing:border-box;transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .35s ease;animation:wrise .7s cubic-bezier(.2,.9,.25,1.1) both}
+.wf i{position:absolute;top:-36px;width:44%;max-width:220px;height:38px;border-radius:14px 14px 0 0;background:inherit;font:normal 800 16px/38px 'Figtree',sans-serif;color:var(--ink);padding:0 16px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf p{margin:0;font-size:17px;line-height:1.45;color:var(--ink)}
 .wf:nth-child(1){top:0;bottom:0;background:#C9D9B8}.wf:nth-child(1) i{left:0}
 .wf:nth-child(2){top:var(--s);bottom:0;background:#E8A877;animation-delay:.06s}.wf:nth-child(2) i{left:30%}
 .wf:nth-child(3){top:calc(var(--s)*2);bottom:0;background:#B9CBE0;animation-delay:.12s}.wf:nth-child(3) i{right:0}
 .wf:nth-child(4){top:calc(var(--s)*3);bottom:0;background:var(--paper);animation-delay:.18s}.wf:nth-child(4) i{left:12%}
 @keyframes wrise{from{transform:rotateX(18deg) translateY(60px);opacity:0}}
-@media (max-width:520px){.wstk{--s:108px}}
+@media (max-width:520px){.wstk{--s:118px}.wf{padding:22px 24px}.wf p{font-size:16px}.wf i{font-size:15px;width:56%}.wf:nth-child(2) i{left:24%}}
 @media (prefers-reduced-motion:reduce){.wf{animation:none}}
+.wel>*:not(.wstk){transition:opacity .3s ease,transform .3s ease}
+.wel.out>*:not(.big):not(.wstk){opacity:0;transform:translateY(-8px)}
+.wel.out .wf{transform:rotateX(18deg) translateY(120%);opacity:0}
+.wel.out .wf:nth-child(1){transition-delay:.12s}.wel.out .wf:nth-child(2){transition-delay:.08s}.wel.out .wf:nth-child(3){transition-delay:.04s}
+.auth.in .box>*{animation:aup .45s cubic-bezier(.2,.8,.25,1) both}
+.auth.in .box>*:nth-child(2){animation-delay:.04s}.auth.in .box>*:nth-child(3){animation-delay:.08s}.auth.in .box>*:nth-child(4){animation-delay:.12s}.auth.in .box>*:nth-child(5){animation-delay:.16s}.auth.in .box>*:nth-child(n+6){animation-delay:.2s}
+@keyframes aup{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.wel.out .wf,.wel>*{transition:none}.auth.in .box>*{animation:none}}
 .wel .foot{margin:22px 0 18px;font-size:13px;color:var(--muted)}
 </style>`);
 
@@ -37,7 +45,7 @@ async function google(btn){
 function welcome(){
   $('#app').className='';
   $('#app').innerHTML=`<div class="wel">
-    <div class="big" role="img" aria-label="Walue">Walue</div>
+    <div class="big" role="img" aria-label="Walue">WALUE</div>
     <p class="tag">Notes in folders, like the ones on your desk.</p>
     <div class="acts"><button class="btn" data-w="up">Make an account</button><button class="btn ghost" data-w="in">Sign in</button></div>
     ${GOOGLE?`<button class="gbtn" id="wg">${G}Continue with Google</button>`:''}
@@ -49,7 +57,10 @@ function welcome(){
       <div class="wf"><i>Ask Claude</i><p>Connect Claude and ask about your own notes.</p></div>
     </div>
   </div>`;
-  $('#app').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{seen=true;renderAuth(b.dataset.w)});
+  $('#app').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{seen=true;
+    const w=$('.wel'),go=()=>{renderAuth(b.dataset.w);const a=$('.auth');if(a)a.classList.add('in')};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go();
+    w.classList.add('out');w.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(go,480)});
   const g=$('#wg');if(g)g.onclick=()=>google(g);
 }
 
@@ -58,6 +69,7 @@ let seen=!!(location.search||location.hash);
 const R=renderAuth;renderAuth=function(mode){
   if(mode==='in'&&!seen&&navigator.onLine){seen=true;return welcome()}
   R(mode);
+  document.querySelectorAll('.auth .box>p').forEach(p=>{if(/reels dashboard/.test(p.textContent))p.remove()});
   if(GOOGLE&&(mode==='in'||mode==='up')){const f=$('#af');if(f&&!$('#ag')){
     f.insertAdjacentHTML('afterbegin',`<button type="button" class="gbtn" id="ag">${G}Continue with Google</button><div class="or">or with email</div>`);
     $('#ag').onclick=()=>google($('#ag'))}}
