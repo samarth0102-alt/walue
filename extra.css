@@ -107,3 +107,6 @@
 .lkrow .t .lkic{display:inline-grid;font-style:normal;flex:none;filter:none}
 .lkrow .t .lkic svg{width:14px;height:14px}
 .lkrow .t{overflow:hidden}
+/* the player can be dragged by its top bar on a laptop */
+@media (min-width:900px) and (pointer:fine){.mp-top.mp-grab{cursor:grab;touch-action:none;user-select:none}.mp.drag .mp-top{cursor:grabbing}}
+.mp.drag .mp-v{pointer-events:none}.mp.drag{transition:none;animation:none}

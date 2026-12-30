@@ -60,7 +60,7 @@ function openPop(){closePop();const p=document.createElement('div');p.id='mpop';
   drawPop(p);$('#app').appendChild(p);$('#hbmus').classList.add('on');
   p.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-mu]');if(!b)return;const k=b.dataset.mu,M=window.walueMusic;
     if(k==='imp'){closePop();openImport()}
-    else if(k==='pl'&&M){M.playPage(b.dataset.id,false);setTimeout(()=>{const q=$('#mpop');if(q)drawPop(q)},300)}
+    else if(k==='pl'&&M){closePop();M.playPage(b.dataset.id,false)}
     else if(k==='pp'&&M)M.toggle();else if(k==='next'&&M)M.next();else if(k==='prev'&&M)M.prev()});
   const f=p.querySelector('button');if(f)f.focus({preventScroll:true})}
 document.addEventListener('click',e=>{if($('#mpop')&&!e.target.closest('#mpop,#hbmus,.mp'))closePop()});

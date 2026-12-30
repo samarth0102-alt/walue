@@ -39,7 +39,22 @@ function ui(){
     const a=b.dataset.mp;if(a==='pp')toggle();else if(a==='next')step(1);else if(a==='prev')step(-1);else if(a==='shuf'){Q.shuffle=!Q.shuffle;makeOrder();paint();toast(Q.shuffle?'Shuffle on':'Shuffle off')}
     else if(a==='min')minimise();else if(a==='close')close()});
   box.querySelector('.mp-pill').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();expand()}});
+  /* on a laptop, drag the player by its top bar to anywhere on the screen; it remembers where you left it */
+  const bar=box.querySelector('.mp-top');bar.classList.add('mp-grab');bar.title='Drag to move';
+  bar.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button,a')||box.classList.contains('min')||!movable())return;
+    const r=box.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;bar.setPointerCapture(e.pointerId);box.classList.add('drag');e.preventDefault();
+    const mv=ev=>place(ev.clientX-dx,ev.clientY-dy),up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);box.classList.remove('drag');
+      try{localStorage.setItem(POS,JSON.stringify({x:parseFloat(box.style.left),y:parseFloat(box.style.top)}))}catch(er){}};
+    bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)});
   return box}
+const POS='walue-mp-pos',movable=()=>matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+function corner(){if(!box)return;['left','top','right','bottom'].forEach(k=>box.style[k]='')}
+function place(x,y){const w=box.offsetWidth,h=box.offsetHeight;x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-h-8,y));
+  Object.assign(box.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'})}
+/* put the player back where it was last left (or the corner) */
+function restore(){if(!box||box.classList.contains('min'))return;if(!movable())return corner();let p=null;try{p=JSON.parse(localStorage.getItem(POS)||'null')}catch(e){}
+  if(p&&isFinite(p.x)&&isFinite(p.y))requestAnimationFrame(()=>place(p.x,p.y));else corner()}
+addEventListener('resize',()=>{if(box&&box.style.left&&!box.classList.contains('min'))place(parseFloat(box.style.left),parseFloat(box.style.top))});
 function makeOrder(){const n=Q.list.length,cur=Q.i;Q.order=[...Array(n).keys()];if(Q.shuffle){Q.order=Q.order.filter(x=>x!==cur);for(let i=Q.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[Q.order[i],Q.order[j]]=[Q.order[j],Q.order[i]]}Q.order.unshift(cur)}}
 function paint(){if(!box)return;const s=Q.list[Q.i]||{};const [t,a]=splitTitle(s.title||'');
   box.querySelector('.mp-t').textContent=t;box.querySelector('.mp-s').textContent=(a?a+' · ':'')+`${Q.order.indexOf(Q.i)+1} of ${Q.list.length}`;
@@ -49,7 +64,7 @@ function paint(){if(!box)return;const s=Q.list[Q.i]||{};const [t,a]=splitTitle(s
   document.querySelectorAll('.ytp').forEach(b=>b.classList.toggle('on',Q.page===S.page&&+b.dataset.ytp===Q.i));
   try{window.walueMusic&&walueMusic.onChange&&walueMusic.onChange()}catch(e){}}
 function splitTitle(t){const m=t.match(/^(.*) by (.+)$/);return m?[m[1],m[2]]:[t,'']}
-async function play(i){Q.i=i;const s=Q.list[i];if(!s)return;ui();box.classList.add('show');box.classList.remove('min');document.body.classList.add('mp-open');paint();
+async function play(i){Q.i=i;const s=Q.list[i];if(!s)return;ui();box.classList.add('show');box.classList.remove('min');document.body.classList.add('mp-open');paint();restore();
   await loadApi();
   if(!P){pending=s.id;P=new YT.Player('mpv',{width:'100%',height:'100%',videoId:s.id,playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},
     events:{onReady:()=>{ready=true;if(pending&&pending!==s.id)P.loadVideoById(pending);pending=null;try{P.playVideo()}catch(e){}},
@@ -60,8 +75,8 @@ function step(d,auto){if(!Q.list.length)return;const k=Q.order.indexOf(Q.i)+d;
   if(k>=Q.order.length){if(auto){state=2;paint();toast('That was the last song');return}return play(Q.order[0])}
   if(k<0)return play(Q.order[Q.order.length-1]);play(Q.order[k])}
 function toggle(){if(!P||!ready)return;state===1?P.pauseVideo():P.playVideo()}
-function minimise(){if(P&&ready)P.pauseVideo();box.classList.add('min');document.body.classList.remove('mp-open')}
-function expand(){box.classList.remove('min');document.body.classList.add('mp-open');if(P&&ready)P.playVideo()}
+function minimise(){if(P&&ready)P.pauseVideo();box.classList.add('min');corner();document.body.classList.remove('mp-open')}
+function expand(){box.classList.remove('min');restore();document.body.classList.add('mp-open');if(P&&ready)P.playVideo()}
 function close(){if(P){try{P.destroy()}catch(e){}}P=null;ready=false;state=-1;box.remove();box=null;Q.list=[];Q.page=null;document.body.classList.remove('mp-open');
   document.querySelectorAll('.ytp.on').forEach(b=>b.classList.remove('on'))}
 function startFrom(p,i,shuffle){Q.list=songsOf(p);Q.page=p.id;Q.shuffle=!!shuffle;Q.i=shuffle?Math.floor(Math.random()*Q.list.length):i;makeOrder();play(Q.i)}
