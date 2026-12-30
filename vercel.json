@@ -1,0 +1,88 @@
+{
+  "rewrites": [
+    {
+      "source": "/.well-known/oauth-protected-resource/:path*",
+      "destination": "/api/oauth?op=prm"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "destination": "/api/oauth?op=prm"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server/:path*",
+      "destination": "/api/oauth?op=meta"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/oauth?op=meta"
+    },
+    {
+      "source": "/.well-known/openid-configuration",
+      "destination": "/api/oauth?op=meta"
+    },
+    {
+      "source": "/register",
+      "destination": "/api/oauth?op=register"
+    },
+    {
+      "source": "/token",
+      "destination": "/api/oauth?op=token"
+    },
+    {
+      "source": "/authorize",
+      "destination": "/authorize.html"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/share-target",
+      "destination": "/api/share-target"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "walue.vercel.app"
+        }
+      ],
+      "destination": "https://walue.in/",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!api/|mcp|token|register|authorize|share-target|\\.well-known|sw\\.js).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "walue.vercel.app"
+        }
+      ],
+      "destination": "https://walue.in/:path",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EDE3D1"><title>Connect Walue</title><link rel="icon" href="/x-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Knewave&family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE3D1;--paper:#FFFDF8;--ink:#2B1D1A;--wine:#3B1219;--muted:#6E554C;--line:#E8DFD0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif}
+main{min-height:100vh;display:grid;place-items:center;padding:24px 18px}
+.box{width:100%;max-width:400px;text-align:center}
+.big{font:400 clamp(56px,17vw,92px)/1.15 'Knewave',sans-serif;color:var(--wine);transform:rotate(-3deg);text-shadow:.045em .045em 0 var(--bg),.08em .08em 0 #E9899E;margin-bottom:8px}
+.card{background:var(--paper);border-radius:20px;box-shadow:0 14px 36px rgba(60,30,20,.14);padding:22px 20px;text-align:left}
+h1{font-size:20px;margin:0 0 6px}p{color:var(--muted);margin:0 0 14px;line-height:1.5;font-size:15px}
+ul{margin:0 0 16px;padding-left:20px;line-height:1.7;font-size:15px}
+.who{font:700 11px 'Figtree',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;word-break:break-all}
+input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;margin-bottom:10px;outline:none}
+input:focus{border-color:var(--wine)}
+.btn{width:100%;height:48px;border:0;border-radius:99px;background:var(--wine);color:#F4EEE3;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine);margin-top:10px}
+.lnk{border:0;background:none;color:var(--wine);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:12px 0 0;width:100%}
+.err{color:#A3332A;font-size:14px;min-height:20px;margin:4px 0 8px}
+.small{font-size:12px;margin-top:14px;text-align:center}
+</style></head><body><main><div class="box"><div class="big">WALUE</div><div class="card" id="c"><p>Loading…</p></div>
+<p class="small">Walue · your notes, one sport per folder</p></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://wdndkcajtaahqiywbxva.supabase.co','sb_publishable_H2f7abhoQpX8J_Ky_MWdVg_2xObnQ7X',{auth:{persistSession:true}});
+const q=new URLSearchParams(location.search),P=Object.fromEntries(q);
+const $=s=>document.querySelector(s),C=$('#c');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let client=null;
+function fail(msg){C.innerHTML=`<h1>Can't connect</h1><p>${esc(msg)}</p>`}
+function back(params){const u=new URL(P.redirect_uri);Object.entries(params).forEach(([k,v])=>v!=null&&u.searchParams.set(k,v));if(P.state)u.searchParams.set('state',P.state);u.searchParams.set('iss',location.origin);location.href=u.toString()}
+function appName(){const h=(()=>{try{return new URL(P.redirect_uri).host}catch{return ''}})();return /(^|\.)claude\.(ai|com)$/.test(h)?'Claude':(client.name||h)}
+async function init(){
+  if(P.response_type!=='code')return fail('Unsupported request (response_type must be code).');
+  if(!P.client_id||!P.redirect_uri)return fail('Missing client_id or redirect_uri.');
+  const {data,error}=await sb.rpc('walue_mcp_client',{p_id:P.client_id});
+  if(error||!data)return fail('This app isn\'t registered with Walue. Remove the connector and add it again.');
+  client=data;
+  if(!client.redirect_uris.includes(P.redirect_uri))return fail('The return address doesn\'t match this app.');
+  if(!P.code_challenge||(P.code_challenge_method||'S256')!=='S256')return back({error:'invalid_request',error_description:'PKCE S256 required'});
+  const {data:s}=await sb.auth.getSession();
+  s.session?consent(s.session.user):login('in');
+}
+function login(mode){
+  C.innerHTML=`<h1>${mode==='up'?'Create your Walue account':'Sign in to Walue'}</h1><p>${esc(appName())} wants to connect to your Walue notes. ${mode==='up'?'Make an account, then you can start writing in the app.':'Use the same account as the Walue app.'}</p>
+  <form id="f"><input name="email" type="email" autocomplete="email" placeholder="Email" required><input name="password" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="Password" minlength="6" required>
+  <div class="err" id="e"></div><button class="btn">${mode==='up'?'Create account':'Sign in'}</button></form>
+  <button class="lnk" id="sw">${mode==='up'?'Have an account? Sign in':'New to Walue? Create an account'}</button>`;
+  $('#sw').onclick=()=>login(mode==='up'?'in':'up');
+  $('#f').onsubmit=async ev=>{ev.preventDefault();const fd=new FormData(ev.target),e=$('#e');e.textContent='';
+    const cred={email:fd.get('email'),password:fd.get('password')};
+    const r=mode==='up'?await sb.auth.signUp({...cred,options:{emailRedirectTo:location.href}}):await sb.auth.signInWithPassword(cred);
+    if(r.error){e.textContent=r.error.message;return}
+    if(!r.data.session){e.textContent='Check your email to confirm your account, then come back here and sign in.';return}
+    consent(r.data.session.user)};
+}
+function consent(user){
+  C.innerHTML=`<h1>Connect ${esc(appName())} to Walue?</h1><div class="who">Signed in as ${esc(user.email)}</div>
+  <p>${esc(appName())} will be able to:</p><ul><li>See your folders and tabs</li><li>Search and read your pages</li><li>Add new pages when you ask it to</li></ul>
+  <p style="font-size:13px">It can't edit or delete anything you've written. You can disconnect any time from ${esc(appName())}'s connector settings.</p>
+  <div class="err" id="e"></div><button class="btn" id="ok">Allow</button><button class="btn ghost" id="no">Cancel</button><button class="lnk" id="out">Not you? Use another account</button>`;
+  $('#no').onclick=()=>back({error:'access_denied'});
+  $('#out').onclick=async()=>{await sb.auth.signOut();login('in')};
+  $('#ok').onclick=async()=>{$('#ok').disabled=true;$('#ok').textContent='Connecting…';
+    const {data,error}=await sb.rpc('walue_mcp_issue_code',{p_client:P.client_id,p_redirect:P.redirect_uri,p_challenge:P.code_challenge,p_scope:P.scope||'walue'});
+    if(error){$('#e').textContent='Something went wrong: '+error.message;$('#ok').disabled=false;$('#ok').textContent='Allow';return}
+    back({code:data})};
+}
+init().catch(e=>fail(e.message));
+</script></body></html>

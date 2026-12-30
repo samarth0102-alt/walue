@@ -1,0 +1,30 @@
+/* wordmark: Knewave marker with a cut-out pink offset */
+.logo,.auth .big{font-family:'Knewave',sans-serif!important;font-weight:400!important;letter-spacing:.01em;text-shadow:.045em .045em 0 var(--bg),.08em .08em 0 #E9899E}
+.logo{transform:translateX(-50%) rotate(-3deg)}
+.is-open .logo{transform:translateX(0) rotate(-3deg)}
+.auth .box{position:relative}
+.auth .big{display:flex;justify-content:center;font-size:clamp(60px,19vw,110px);line-height:1.15;margin:6px 0 4px}
+.auth .big .wm{display:inline-block;transform:rotate(-3deg)}
+.strap{display:flex;align-items:center;gap:10px;font:700 10px 'Figtree',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.strap:before,.strap:after{content:'';flex:1;height:1.5px;background:currentColor;opacity:.35}
+.astk{position:absolute;top:-92px;left:-6px;width:84px;height:84px;rotate:-12deg;filter:drop-shadow(0 5px 6px rgba(60,30,20,.22))}
+.astk.r{left:auto;right:-6px;rotate:11deg}
+.astk svg{width:100%;height:100%;display:block;animation:bob 3.4s ease-in-out infinite;transform-origin:50% 90%}
+.astk.r svg{animation-name:gloat;animation-duration:2.4s}
+.is-home .logo,#app:not(.is-open) .logo{transform:translateX(-50%) rotate(-3deg) scale(.8);transform-origin:50% 0}
+@media (min-width:900px){.is-home .logo,#app:not(.is-open) .logo{transform:translateX(-50%) rotate(-3deg) scale(.68)}}
+@media (min-width:900px){#stk .stk:nth-child(2){display:none}}
+.is-open .logo{pointer-events:auto;cursor:pointer}
+.clbtn{position:absolute;z-index:5;left:18px;bottom:24px;height:44px;border:1.5px solid var(--wine);border-radius:99px;background:#F4EEE3;color:var(--wine);font:700 13px 'Figtree',sans-serif;padding:0 16px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 16px rgba(59,18,25,.18);transition:opacity .3s,transform .25s}
+.clbtn span{color:#D97757;font-size:16px}
+.clbtn:hover{transform:translateY(-2px)}
+.is-open .clbtn{opacity:0;pointer-events:none}
+.cl-p{color:#5A4A44;font-size:14px;line-height:1.5;margin:0 0 10px}
+.cl-url{display:flex;gap:8px;align-items:center}
+.cl-url code{flex:1;min-width:0;background:#F1E8DA;border-radius:10px;padding:12px;font:700 13px 'Figtree',sans-serif;color:var(--wine);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-ol{margin:14px 0 10px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--ink)}
+input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
+
+/* error splash uses an inline font; keep it on Figtree */
+.splash[style]{font-family:'Figtree',sans-serif!important}
+.cl-h{margin:16px 0 0;font:700 11px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}

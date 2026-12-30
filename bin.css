@@ -1,0 +1,28 @@
+/* Walue recycle bin and the undo toast */
+.utoast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:24px;z-index:45;display:flex;align-items:center;gap:14px;max-width:calc(100% - 28px);background:var(--wine);color:#F4EEE3;padding:8px 8px 8px 18px;border-radius:99px;font:600 13px 'Figtree';box-shadow:0 10px 24px rgba(30,15,10,.3);animation:up .3s ease both}
+.utoast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.utoast button{flex:none;height:34px;border:0;border-radius:99px;background:#F4EEE3;color:var(--wine);font:700 13px 'Figtree';padding:0 14px}
+.bin #binl{max-height:56vh;overflow:auto;margin:0 -6px;padding:0 6px}
+.bin-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F1E9DC}
+.bin-i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#F1E8DA;color:var(--wine)}
+.bin-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.bin-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bin-t span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{height:34px;padding:0 12px;font-size:12px}
+.bin-x{flex:none;min-width:34px;height:34px;border:0;border-radius:99px;background:#F1E8DA;color:#A3332A;font:700 12px 'Figtree';padding:0 10px}
+.bin-x.arm{background:#A3332A;color:#fff}
+.bin-empty{padding:26px 6px;color:#5A4A44;font-size:14px}
+/* stickers keep a gentle float even when the computer asks for reduced motion (Windows "animation effects" off) */
+@media (prefers-reduced-motion:reduce){
+  .stk svg{animation:bob 4.5s ease-in-out infinite!important}
+  .stk:nth-child(2n) svg{animation-duration:3.8s!important}
+  .stk:nth-child(3n) svg{animation:gloat 3.4s ease-in-out infinite!important}
+  .astk svg{animation:bob 4.5s ease-in-out infinite!important}
+}
+.toast{left:0!important;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 28px);transform:none!important}
+
+.rw{position:relative}.rw .row{padding-right:50px}
+.rdel{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:38px;height:38px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#9B857C;display:grid;place-items:center;font:700 12px 'Figtree',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.rdel:hover,.rdel:focus-visible{background:#F6E7E3;color:#A3332A}
+.rdel.arm{background:#A3332A;color:#fff}
+@media (hover:hover){.rw .rdel:not(.arm){opacity:0}.rw:hover .rdel,.rdel:focus-visible{opacity:1}}

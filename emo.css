@@ -1,0 +1,28 @@
+/* Walue emotes */
+.emo{height:1.35em;width:auto;max-width:3em;vertical-align:-.32em;margin:0 .06em;object-fit:contain}
+.fmt [data-emo]{display:inline-grid;place-items:center}
+.fmt [data-emo] .emo{height:20px;margin:0;vertical-align:0}
+.emo-pop{position:fixed;z-index:80;width:292px;max-width:calc(100vw - 16px);max-height:min(420px,70vh);overflow:auto;background:#FFFFFF;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(59,18,25,.18);padding:10px}
+.emo-pop[hidden]{display:none}
+.emo-h{margin:4px 4px 6px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.emo-h small{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;margin-left:6px}
+.emo-g{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.emo-c{height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center;cursor:pointer}
+.emo-c:hover,.emo-c:focus-visible{background:#F3ECDF}
+.emo-c img{width:30px;height:30px;object-fit:contain}
+.emo-manage{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-top:1px solid var(--line);background:none;color:var(--wine);font:700 13px 'Figtree',sans-serif;cursor:pointer;text-align:left}
+.emo-sheet .emo-add{display:flex;gap:16px;align-items:flex-start;margin:14px 0 6px}
+.emo-drop{flex:none;width:110px;height:110px;border:2px dashed #CDBDA6;border-radius:14px;background:#FFFDF8;color:var(--muted);font:700 12px/1.4 'Figtree',sans-serif;display:grid;place-items:center;text-align:center;cursor:pointer;padding:6px}
+.emo-drop.over{border-color:var(--wine);background:#F6F0E4}
+.emo-drop img{max-width:92px;max-height:92px;object-fit:contain}
+.emo-f{flex:1;min-width:0}
+.emo-f label{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.emo-in{display:flex;align-items:center;gap:2px;height:44px;margin-top:6px;padding:0 12px;border:1.5px solid var(--wine);border-radius:8px;background:#FFFFFF;font:700 16px 'Figtree',sans-serif;color:var(--muted)}
+.emo-in input{flex:1;min-width:0;border:0;outline:none;background:none;font:600 16px 'Figtree',sans-serif;color:var(--ink)}
+.emo-err{min-height:18px;margin:6px 0;font-size:12px;color:#A3332A}
+.emo-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.emo-mine{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 6px;background:#F6F0E4;border-radius:99px}
+.emo-mine img{width:28px;height:28px;object-fit:contain}
+.emo-mine b{font-size:13px}
+.emo-mine button{width:30px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer}
+.emo-mine button:hover{background:#EADFCC;color:#A3332A}
