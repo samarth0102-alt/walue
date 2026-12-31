@@ -4,7 +4,7 @@ Walue is plain JavaScript with no build step. `index.html` loads the scripts in 
 
 ```
 errs.js  →  supabase-js (CDN)  →  art.js  sam.js  →  app.js  →  sync.js  starter.js  wm.js  ext.js  files.js
-bin.js  share.js  yt.js  pw.js  player.js  li.js  tabs.js  voice.js  lock.js  acct.js  emo.js  friends.js  music.js  welcome.js
+bin.js  share.js  yt.js  pw.js  player.js  li.js  tabs.js  voice.js  lock.js  acct.js  emo.js  friends.js  music.js  back.js  welcome.js
 ```
 
 ## The pattern: each feature wraps the one before it

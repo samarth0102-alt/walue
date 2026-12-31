@@ -94,7 +94,7 @@ function openShared(){if($('#shv'))return;filt='all';cur=null;
   const ids=F.shared.filter(s=>!s.seen_at).map(s=>s.share_id);if(ids.length)rpc('walue_shares_seen',{p_ids:ids}).then(()=>F.shared.forEach(s=>{if(!s.seen_at)s.seen_at=new Date().toISOString()})).catch(()=>{});
   history.pushState({walueShared:1},'');}
 function closeShared(fromPop){const d=$('#shv');if(!d)return;saveNow();clearInterval(poll);d.remove();document.body.classList.remove('shv-open');if(!fromPop&&history.state&&history.state.walueShared)history.back();renderHome()}
-addEventListener('popstate',()=>{if($('#shv')){if(cur){cur=null;drawList();history.pushState({walueShared:1},'')}else closeShared(true)}});
+addEventListener('popstate',()=>{if(history.state&&history.state.walueShared)return;if($('#shv')){if(cur){cur=null;drawList();history.pushState({walueShared:1},'')}else closeShared(true)}});
 /* one row per page: a page shared on its own and through its tab shows once, with the most access */
 function rows(){const by=new Map();F.shared.forEach(s=>s.pages.forEach(p=>{const o=by.get(p.id);if(!o||(s.can_edit&&!o.s.can_edit)||(o.s.seen_at&&!s.seen_at))by.set(p.id,{s,p})}));
   return [...by.values()].sort((a,b)=>String(b.p.updated_at).localeCompare(String(a.p.updated_at))).filter(r=>filt==='all'||r.s.owner===filt)}

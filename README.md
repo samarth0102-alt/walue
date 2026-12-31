@@ -27,6 +27,7 @@ A notes app at [walue.in](https://walue.in). Folders of notes with tabs and date
 | `lock.js` | PIN lock and encryption |
 | `files.js`, `emo.js`, `voice.js`, `player.js`, `yt.js`, `music.js`, `li.js`, `tabs.js`, `bin.js`, `acct.js`, `pw.js`, `share.js`, `starter.js` | One feature each (see the comment at the top of each file) |
 | `welcome.js` | The welcome screen and Continue with Google |
+| `back.js` | The phone's back button closes the open sheet instead of leaving the app |
 | `art.js`, `sam.js`, `wm.js` | Drawings: folder covers, stickers, the logo |
 | `errs.js` | Sends errors to Walue's own database so bugs show up early |
 | `sw.js` | Offline helper (cache name `walue-vNN`; bump it when files change) |

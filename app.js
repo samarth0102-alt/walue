@@ -117,7 +117,7 @@ function closeFolder(fromPop){
   $('#app').className='is-home';renderHome();
   setTimeout(()=>{if(!S.open)$('#view').innerHTML=''},800);
 }
-addEventListener('popstate',()=>{if(S.open)closeFolder(true)});
+addEventListener('popstate',()=>{if(S.open&&!(history.state&&history.state.walue===S.open))closeFolder(true)});
 
 function renderView(){
   const f=folder(S.open);if(!f)return;const g=geo();

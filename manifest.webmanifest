@@ -1,7 +1,7 @@
 {
   "name": "Walue",
   "short_name": "Walue",
-  "description": "Notes in folders, one sport per folder.",
+  "description": "Notes in folders for students. Works offline, locks private pages with a PIN, and shares pages with friends.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
