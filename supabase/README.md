@@ -10,3 +10,5 @@ Key ideas:
 - **Profile photos** sit in the private `walue-avatars` bucket; only you, your friends and people who sent you a request can see yours.
 
 Muffled has no database of its own; its phone remote uses Supabase's live messages only.
+
+`functions/walue-delete-account` is the server function behind **Delete account**: it removes the person's files (attachments, media, profile photos), then their login, and the database deletes every row of theirs with it.

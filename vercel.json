@@ -39,6 +39,10 @@
     {
       "source": "/share-target",
       "destination": "/api/share-target"
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/delete-account.html"
     }
   ],
   "headers": [
